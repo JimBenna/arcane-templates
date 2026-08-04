@@ -40,7 +40,7 @@ services:
         - /opt/adguardhome/work:size=200M
 
     labels:
-          com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/filestash.svg
+          com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home-central-manager.svg
           autoheal-app: true
 # networks:
 #  adguard:
