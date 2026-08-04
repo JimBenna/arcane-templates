@@ -74,6 +74,17 @@
       "tags": ["server", "bandwidth"]
     },
     {
+      "id": "JB-AdGuard-Home-Container",
+      "name": "AdGuard in a container",
+      "description": "This template is defined to AdGuard Home in a container",
+      "version": "0.1.0",
+      "author": "Jim BENNA",
+      "compose_url": "https://raw.githubusercontent.com/JimBenna/arcane-templates/main/AdGuardHome/docker-compose.yml",
+      "env_url": "https://raw.githubusercontent.com/JimBenna/arcane-templates/main/AdGuardHome/.env.example",
+      "documentation_url": "https://adguard.com/",
+      "tags": ["server", "service"]
+    },    
+    {
       "id": "JB-CyberChef-Container",
       "name": "CyberChef.",
       "description": "CyberChef tools selfhosted in a container",
