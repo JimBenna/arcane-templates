@@ -1,0 +1,54 @@
+x-arcane:
+  icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home-central-manager.svg
+  urls:
+    - https://adguard.com/
+services:
+  app:
+    container_name: adguardhome
+    image: adguard/adguardhome:latest
+    restart: always
+#s    user: ${UID}:${GID}
+    environment:
+      - TZ=${TIMEZONE}
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 67:67/udp
+      - 68:68/udp
+      - 80:80/tcp
+      - 443:443/tcp
+      - 443:443/udp
+      - 3000:3000/tcp
+      - 853:853/tcp
+      - 784:784/udp
+      - 853:853/udp
+      - 8853:8853/udp
+      - 5443:5443/tcp
+      - 5443:5443/udp
+#    healthcheck:
+#          test: |
+#            sh -c sh -c '/usr/bin/wget -q -O- http://localhost:8080 > /dev/null && 
+#               echo "Runner healthy" || exit 1'
+#          interval: 30s
+#          timeout: 10s
+#          retries: 3      
+    volumes:
+        - type: volume
+          source: adguardhome
+          target: /opt/adguardhome/conf
+    tmpfs:
+        - type: tmpfs
+          target: /opt/adguardhome/work
+          tmpfs:
+            size: 100M
+            mode: 1777
+
+    labels:
+          com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/filestash.svg
+          autoheal-app: true
+# networks:
+#  adguard:
+#   name: adguard
+#   driver: bridge
+volumes:
+    adguardhome:
