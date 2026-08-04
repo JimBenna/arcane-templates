@@ -25,13 +25,13 @@ services:
       - 8853:8853/udp
       - 5443:5443/tcp
       - 5443:5443/udp
-#    healthcheck:
-#          test: |
-#            sh -c sh -c '/usr/bin/wget -q -O- http://localhost:8080 > /dev/null && 
-#               echo "Runner healthy" || exit 1'
-#          interval: 30s
-#          timeout: 10s
-#          retries: 3      
+    healthcheck:
+          test: |
+            sh -c sh -c '/usr/bin/wget -q -O- http://localhost:3000 > /dev/null && 
+               echo "Runner healthy" || exit 1'
+          interval: 30s
+          timeout: 10s
+          retries: 3      
     volumes:
         - type: volume
           source: adguardhome
@@ -48,3 +48,4 @@ services:
 #   driver: bridge
 volumes:
     adguardhome:
+        name: AdGuard
