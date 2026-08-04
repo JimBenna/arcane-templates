@@ -37,11 +37,7 @@ services:
           source: adguardhome
           target: /opt/adguardhome/conf
     tmpfs:
-        - type: tmpfs
-          target: /opt/adguardhome/work
-          tmpfs:
-            size: 100M
-            mode: 1777
+        - /opt/adguardhome/work:size=200M
 
     labels:
           com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/filestash.svg
