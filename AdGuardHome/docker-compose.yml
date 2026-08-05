@@ -60,18 +60,18 @@ services:
 #      - 68:68/udp
       - 53053:53/udp
       - 53053:53/tcp
-    healthcheck:
-      test: ["CMD-SHELL", "pgrep dnsmasq >/dev/null && dig @127.0.0.1:53053 google.com +short >/dev/null"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
+#    healthcheck:
+#      test: ["CMD-SHELL", "pgrep dnsmasq >/dev/null && dig @127.0.0.1:53053 google.com +short >/dev/null"]
+#      interval: 30s
+#      timeout: 5s
+#      retries: 3
+#      start_period: 15s
     volumes:
       - ${DOCKER_VOLUME_ROOTDIR}/dnsmasq/dnsmasq.conf:/etc/dnsmasq.conf
       - ${DOCKER_VOLUME_ROOTDIR}/dnsmasq/dnsmasq.d/:/etc/dnsmasq.d/
     labels:
           com.getarcaneapp.arcane.icon: https://en.wikipedia.org/wiki/Dnsmasq#/media/File:Dnsmasq_icon.svg
-          autoheal-app: true
+#          autoheal-app: true
 # networks:
 #  adguard:
 #   name: adguard
