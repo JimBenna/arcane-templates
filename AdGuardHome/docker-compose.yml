@@ -71,7 +71,7 @@ services:
       - ${DOCKER_VOLUME_ROOTDIR}/dnsmasq/dnsmasq.d/:/etc/dnsmasq.d/
     labels:
           com.getarcaneapp.arcane.icon: https://upload.wikimedia.org/wikipedia/commons/2/2c/Dnsmasq_icon.svg
-#          autoheal-app: true
+          autoheal-app: true
 # networks:
 #  adguard:
 #   name: adguard
