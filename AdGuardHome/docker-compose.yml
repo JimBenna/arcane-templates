@@ -13,7 +13,7 @@ services:
     ports:
       - 53:53/tcp
       - 53:53/udp
-      - 67:67/udp
+#      - 67:67/udp
 #      - 68:68/udp
       - 80:80/tcp
       - 443:443/tcp
@@ -56,8 +56,8 @@ services:
 #     - DNS1: "1.0.0.1"
 #     - DNS2: "1.1.1.1"
     ports:
-      - 67:67/udp
-      - 68:68/udp
+#      - 67:67/udp
+#      - 68:68/udp
       - 53053:53/udp
       - 53053:53/tcp
     healthcheck:
@@ -67,8 +67,8 @@ services:
       retries: 3
       start_period: 15s
     volumes:
-      - ${DOCKER-VOLUME-ROOTDIR}/dnsmasq/dnsmasq.conf:/etc/dnsmasq.conf
-      - ${DOCKER-VOLUME-ROOTDIR}/dnsmasq/dnsmasq.d/:/etc/dnsmasq.d/
+      - ${DOCKER_VOLUME_ROOTDIR}/dnsmasq/dnsmasq.conf:/etc/dnsmasq.conf
+      - ${DOCKER_VOLUME_ROOTDIR}/dnsmasq/dnsmasq.d/:/etc/dnsmasq.d/
     labels:
           com.getarcaneapp.arcane.icon: https://en.wikipedia.org/wiki/Dnsmasq#/media/File:Dnsmasq_icon.svg
           autoheal-app: true
