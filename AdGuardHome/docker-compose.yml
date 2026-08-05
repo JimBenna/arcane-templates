@@ -42,12 +42,7 @@ services:
     labels:
           com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home-central-manager.svg
           autoheal-app: true
-x-arcane:
-  icon: https://en.wikipedia.org/wiki/Dnsmasq#/media/File:Dnsmasq_icon.svg
-  urls:
-    - https://dnsmasq.org/doc.html
-
-          
+        
   dnsmasq:
     container_name: dnsmasq
     image: dockurr/dnsmasq
