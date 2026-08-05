@@ -47,7 +47,7 @@ services:
     container_name: dnsmasq
     image: dockurr/dnsmasq
     restart: unless-stopped
-#s    user: ${UID}:${GID}
+#    user: ${UID}:${GID}
     cap_add:
       - NET_RAW
       - NET_ADMIN
