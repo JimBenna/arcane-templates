@@ -75,8 +75,8 @@
     },
     {
       "id": "JB-AdGuard-Home-Container",
-      "name": "AdGuard in a container",
-      "description": "This template is defined to AdGuard Home in a container",
+      "name": "AdGuard & Dnsmasq in a container",
+      "description": "This template is defined to have AdGuard Home and dnsmasq in the same container",
       "version": "0.1.0",
       "author": "Jim BENNA",
       "compose_url": "https://raw.githubusercontent.com/JimBenna/arcane-templates/main/AdGuardHome/docker-compose.yml",

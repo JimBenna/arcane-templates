@@ -3,11 +3,11 @@ x-arcane:
   urls:
     - https://adguard.com/
 services:
-  app:
+  adguard:
     container_name: adguardhome
-    image: adguard/adguardhome:latest
-    restart: always
-#s    user: ${UID}:${GID}
+    image: adguard/adguardhome
+    restart: unless-stopped
+#    user: ${UID}:${GID}
     environment:
       - TZ=${TIMEZONE}
     ports:
@@ -41,6 +41,41 @@ services:
 
     labels:
           com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home-central-manager.svg
+          autoheal-app: true
+x-arcane:
+  icon: https://en.wikipedia.org/wiki/Dnsmasq#/media/File:Dnsmasq_icon.svg
+  urls:
+    - https://dnsmasq.org/doc.html
+
+          
+  dnsmasq:
+    container_name: dnsmasq
+    image: dockurr/dnsmasq
+    restart: unless-stopped
+#s    user: ${UID}:${GID}
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    environment:
+      - TZ=${TIMEZONE}
+#     - DNS1: "1.0.0.1"
+#     - DNS2: "1.1.1.1"
+    ports:
+      - 67:67/udp
+      - 68:68/udp
+      - 53053:53/udp
+      - 53053:53/tcp
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep dnsmasq >/dev/null && dig @127.0.0.1:53053 google.com +short >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    volumes:
+      - ${DOCKER-VOLUME-ROOTDIR}/dnsmasq/dnsmasq.conf:/etc/dnsmasq.conf
+      - ${DOCKER-VOLUME-ROOTDIR}/dnsmasq/dnsmasq.d/:/etc/dnsmasq.d/
+    labels:
+          com.getarcaneapp.arcane.icon: https://en.wikipedia.org/wiki/Dnsmasq#/media/File:Dnsmasq_icon.svg
           autoheal-app: true
 # networks:
 #  adguard:
